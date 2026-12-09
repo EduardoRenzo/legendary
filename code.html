@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legendary Games</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Patrick Hand', cursive;
+}
+
+/* ================= LOJA ================= */
+
+#loja {
+    min-height: 100vh;
+    background: linear-gradient(110deg, #a9c5ff, #e6efff);
+    padding: 37px 5%;
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.titulo {
+    width: 435px;
+    height: 60px;
+    background: linear-gradient(90deg, #ffda52, #ff914d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.icone {
+    position: absolute;
+    right: 0;
+    text-align: center;
+    cursor: pointer;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.icone p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.produto {
+    display: grid;
+    grid-template-columns: 296px 1fr 170px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.produto img {
+    width: 296px;
+    height: 160px;
+    object-fit: cover;
+}
+
+.descricao {
+    text-align: center;
+    color: black;
+}
+
+.descricao h2 {
+    font-family: 'Amatic SC', cursive;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.descricao p {
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.28;
+}
+
+.controles {
+    text-align: center;
+}
+
+.quantidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.quantidade button {
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    width: 65px;
+    height: 27px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.quantidade span {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 25px;
+}
+
+.adicionar {
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+    font-weight: bold;
+    font-style: italic;
+    color: #666;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* ================= CARRINHO ================= */
+
+#carrinho {
+    display: none;
+    min-height: 100vh;
+    padding: 33px 0;
+    background: linear-gradient(100deg, #ee8500 0%, #a74400 48%, #35dbb3 100%);
+}
+
+.carrinho-cabecalho {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 38px;
+}
+
+.carrinho-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 0 0 0;
+}
+
+.item-carrinho {
+    min-width: 0;
+    text-align: center;
+}
+
+.item-carrinho img {
+    width: 100%;
+    height: 243px;
+    object-fit: cover;
+    display: block;
+}
+
+.acoes-carrinho {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 10px;
+}
+
+.remover {
+    background: linear-gradient(90deg, #ff8547, #ffbd70);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 8px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.numero-carrinho {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.comprar {
+    background: linear-gradient(90deg, #003e48, #38d7c4);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    min-width: 163px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+
+@media (max-width: 700px) {
+
+    #loja {
+        padding: 20px 12px;
+    }
+
+    .titulo {
+        width: 70%;
+        font-size: 20px;
+    }
+
+    .produto {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 35px;
+    }
+
+    .produto img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .descricao p {
+        font-size: 19px;
+    }
+
+    .icone {
+        font-size: 27px;
+    }
+
+    .carrinho-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .item-carrinho img {
+        height: 220px;
+    }
+
+    .acoes-carrinho {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= TELA DA LOJA ================= -->
+
+<section id="loja">
+
+    <header class="cabecalho">
+
+        <div class="titulo">
+            LEGENDARY GAMES
+        </div>
+
+        <div class="icone" onclick="abrirCarrinho()">
+            🛒
+            <p>Carrinho</p>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- HOLLOW KNIGHT -->
+
+        <div class="produto">
+
+            <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/library_hero.jpg"
+                alt="Hollow Knight Silksong">
+
+            <div class="descricao">
+
+                <h2>HOLLOW KNIGHT: SILKSONG</h2>
+
+                <p>
+                    Hollow Knight: Silksong é um jogo
+                    metroidvania sequencial de hollow
+                    knight com a protagonista hornet
+                    em um mundo novo chamado
+                    fiarlongo.
+                </p>
+
+            </div>
+
+            <div class="controles">
+
+                <div class="quantidade">
+
+                    <button onclick="alterarQuantidade(0, -1)">−</button>
+
+                    <span id="qtd0">1</span>
+
+                    <button onclick="alterarQuantidade(0, 1)">+</button>
+
+                </div>
+
+                <button class="adicionar" onclick="adicionarCarrinho(0)">
+                    Adiciona no<br> carrinho
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- A HAT IN TIME -->
+
+        <div class="produto">
+
+            <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/253230/library_hero.jpg"
+                alt="A Hat in Time">
+
+            <div class="descricao">
+
+                <h2>A HAT IN TIME</h2>
+
+                <p>
+                    A Hat In Time é um jogo de
+                    plataforma 3D onde controlamos
+                    uma garota alien com chapéus
+                    diferentes de habilidades
+                    diferentes.
+                </p>
+
+            </div>
+
+            <div class="controles">
+
+                <div class="quantidade">
+
+                    <button onclick="alterarQuantidade(1, -1)">−</button>
+
+                    <span id="qtd1">1</span>
+
+                    <button onclick="alterarQuantidade(1, 1)">+</button>
+
+                </div>
+
+                <button class="adicionar" onclick="adicionarCarrinho(1)">
+                    Adiciona no<br> carrinho
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- ================= TELA DO CARRINHO ================= -->
+
+<section id="carrinho">
+
+    <header class="carrinho-cabecalho">
+
+        <div class="titulo">
+            LEGENDARY GAMES
+        </div>
+
+        <div class="icone" onclick="abrirLoja()">
+            💵
+            <p>Loja</p>
+        </div>
+
+    </header>
+
+    <main class="carrinho-lista">
+
+        <!-- ITEM 1 -->
+
+        <div class="item-carrinho" id="item0">
+
+            <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/library_hero.jpg"
+                alt="Hollow Knight Silksong">
+
+            <div class="acoes-carrinho">
+
+                <button class="remover" onclick="removerCarrinho(0)">
+                    Tirar do carrinho
+                </button>
+
+                <span class="numero-carrinho" id="carrinhoQtd0">1</span>
+
+                <button class="comprar" onclick="comprar()">
+                    Comprar
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ITEM 2 -->
+
+        <div class="item-carrinho" id="item1">
+
+            <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/253230/library_hero.jpg"
+                alt="A Hat in Time">
+
+            <div class="acoes-carrinho">
+
+                <button class="remover" onclick="removerCarrinho(1)">
+                    Tirar do carrinho
+                </button>
+
+                <span class="numero-carrinho" id="carrinhoQtd1">1</span>
+
+                <button class="comprar" onclick="comprar(1)">
+                    Comprar
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const produtos = [
+    { nome: "Hollow Knight: Silksong", preco: 79.90 },
+    { nome: "A Hat in Time", preco: 59.90 }
+];
+
+let quantidades = [1, 1];
+let carrinho = JSON.parse(localStorage.getItem("legendaryCarrinho") || "[0, 0]");
+
+if (!Array.isArray(carrinho) || carrinho.length !== produtos.length) {
+    carrinho = [0, 0];
+}
+
+const formatarPreco = valor =>
+    valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+function salvarCarrinho() {
+    localStorage.setItem("legendaryCarrinho", JSON.stringify(carrinho));
+}
+
+function atualizarCarrinho() {
+    let totalItens = 0;
+    let totalPreco = 0;
+
+    carrinho.forEach((quantidade, index) => {
+        const qtd = Math.max(0, Number(quantidade) || 0);
+        carrinho[index] = qtd;
+        totalItens += qtd;
+        totalPreco += qtd * produtos[index].preco;
+
+        const contador = document.getElementById("carrinhoQtd" + index);
+        const item = document.getElementById("item" + index);
+
+        if (contador) contador.textContent = qtd;
+        if (item) item.style.display = qtd > 0 ? "block" : "none";
+    });
+
+    const badge = document.getElementById("contadorCarrinho");
+    badge.textContent = totalItens;
+    badge.style.display = totalItens > 0 ? "flex" : "none";
+
+    const vazio = document.getElementById("carrinhoVazio");
+    const resumo = document.getElementById("resumoCarrinho");
+    vazio.style.display = totalItens === 0 ? "block" : "none";
+    resumo.style.display = totalItens === 0 ? "none" : "block";
+    document.getElementById("totalCarrinho").textContent =
+        "Total: " + formatarPreco(totalPreco);
+
+    salvarCarrinho();
+}
+
+function alterarQuantidade(index, valor) {
+    quantidades[index] = Math.min(99, Math.max(1, quantidades[index] + valor));
+    document.getElementById("qtd" + index).textContent = quantidades[index];
+}
+
+function adicionarCarrinho(index) {
+    carrinho[index] += quantidades[index];
+    quantidades[index] = 1;
+    document.getElementById("qtd" + index).textContent = 1;
+    atualizarCarrinho();
+    alert(produtos[index].nome + " adicionado ao carrinho!");
+}
+
+function abrirCarrinho() {
+    document.getElementById("loja").style.display = "none";
+    document.getElementById("carrinho").style.display = "block";
+    atualizarCarrinho();
+}
+
+function abrirLoja() {
+    document.getElementById("carrinho").style.display = "none";
+    document.getElementById("loja").style.display = "block";
+}
+
+function removerCarrinho(index) {
+    if (carrinho[index] > 0) carrinho[index] -= 1;
+    atualizarCarrinho();
+}
+
+function comprar(index) {
+    let total;
+
+    if (typeof index === "number") {
+        if (carrinho[index] === 0) {
+            alert("Este item não está no carrinho.");
+            return;
+        }
+        total = carrinho[index] * produtos[index].preco;
+        carrinho[index] = 0;
+    } else {
+        total = carrinho.reduce((soma, qtd, i) => soma + qtd * produtos[i].preco, 0);
+        if (total === 0) {
+            alert("Seu carrinho está vazio.");
+            return;
+        }
+        carrinho = carrinho.map(() => 0);
+    }
+
+    atualizarCarrinho();
+    alert("Compra realizada com sucesso!\nTotal: " + formatarPreco(total));
+}
+
+atualizarCarrinho();
+
+</script>
+
+</body>
+</html>
